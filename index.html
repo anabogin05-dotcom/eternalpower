@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eternal Power — игры и APK</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><span class="logo-gem"></span>Eternal <b>Power</b></a>
+      <div class="search-box">
+        <input id="search" type="text" placeholder="Поиск по названию и тегам...">
+      </div>
+      <nav class="nav">
+        <span id="user-box" class="hidden"></span>
+        <button id="publish-btn" class="btn btn-gold hidden">Опубликовать APK</button>
+        <button id="login-btn" class="btn btn-ghost">Войти</button>
+        <button id="logout-btn" class="btn btn-ghost hidden">Выйти</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Eternal <span>Power</span></h1>
+      <p>Тёмный портал игр. Скачивай APK без регистрации. Опубликовать может только владелец портала.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="section-head">
+      <h2>Каталог игр</h2>
+      <span id="games-count" class="muted"></span>
+    </div>
+    <div id="games-grid" class="grid"></div>
+    <div id="empty" class="empty hidden">
+      <div class="empty-gem"></div>
+      <p>Пока здесь темно и пусто...</p>
+      <p class="muted">Владелец портала может опубликовать первый APK.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 Eternal Power · Играй в темноте</div>
+  </footer>
+
+  <!-- Модалка входа / регистрации -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-box">
+      <button class="modal-close" data-close>&times;</button>
+      <div class="modal-tabs">
+        <button class="tab active" data-tab="login">Вход</button>
+        <button class="tab" data-tab="register">Регистрация</button>
+      </div>
+      <form id="login-form">
+        <input type="email" id="login-email" placeholder="Email" required>
+        <input type="password" id="login-pass" placeholder="Пароль" required>
+        <div id="login-error" class="form-error"></div>
+        <button class="btn btn-gold btn-full">Войти</button>
+        <p class="muted small">Вход не обязателен — без него можно скачивать игры.</p>
+      </form>
+      <form id="register-form" class="hidden">
+        <input type="email" id="reg-email" placeholder="Email" required>
+        <input type="password" id="reg-pass" placeholder="Пароль" required>
+        <div id="reg-error" class="form-error"></div>
+        <button class="btn btn-gold btn-full">Создать аккаунт</button>
+        <p class="muted small">Регистрация не даёт прав публикации — портал принадлежит владельцу.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модалка публикации -->
+  <div id="publish-modal" class="modal hidden">
+    <div class="modal-box">
+      <button class="modal-close" data-close>&times;</button>
+      <h3>Новая публикация</h3>
+      <form id="publish-form">
+        <input type="text" id="p-name" placeholder="Название игры" required>
+        <textarea id="p-desc" placeholder="Описание игры..." rows="4" required></textarea>
+        <textarea id="p-req" placeholder="Системные требования (например: Android 8.0+, 3 ГБ ОЗУ)" rows="2"></textarea>
+        <input type="text" id="p-tags" placeholder="Теги через запятую: экшен, рпг, онлайн">
+        <label class="file-label">
+          <input type="file" id="p-apk" accept=".apk" required>
+          <span id="file-name-label">Выбрать APK-файл</span>
+        </label>
+        <div id="p-error" class="form-error"></div>
+        <button class="btn btn-gold btn-full">Опубликовать</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
