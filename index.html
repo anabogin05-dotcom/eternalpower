@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eternal Power — APK портал</title>
+    <title>Eternal Power — Скачать APK игры и приложения для Android бесплатно</title>
+    
+    <!-- Слова для поиска сайтом (SEO) -->
+    <meta name="description" content="Eternal Power — бесплатный портал для скачивания APK файлов, игр и приложений для Android. Без регистрации и вирусов.">
+    <meta name="keywords" content="скачать apk, андроид игры, бесплатные приложения, android apk, ronote, заметки, eternal power, портал игр, apk без регистрации, скачать игры на андроид">
+    <meta name="robots" content="index, follow">
+
     <style>
         :root { --bg: #0d0d12; --card: #16161e; --accent: #6c5ce7; --text: #e0e0e0; --border: #2d2d3a; }
         body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.6; }
@@ -25,20 +31,20 @@
         .download-btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background: var(--accent); color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; transition: background 0.2s; }
         .download-btn:hover { background: #5b4bd5; }
         
-        /* Модальные окна */
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 100; justify-content: center; align-items: center; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 100; justify-content: center; align-items: center; }
         .modal-overlay.active { display: flex; }
         .modal { background: var(--card); padding: 30px; border-radius: 12px; width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto; position: relative; border: 1px solid var(--border); }
         .modal h2 { margin-top: 0; color: #fff; }
         .close-btn { position: absolute; top: 15px; right: 20px; font-size: 1.5em; cursor: pointer; color: #888; background: none; border: none; }
         .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 5px; color: #ccc; }
+        .form-group label { display: block; margin-bottom: 5px; color: #ccc; font-size: 0.9em; }
         .form-group input, .form-group textarea { width: 100%; padding: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: #fff; box-sizing: border-box; }
         .btn { padding: 10px 20px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; }
         .btn:hover { background: #5b4bd5; }
-        .btn-secondary { background: #2d2d3a; }
         .nav-btns { text-align: center; margin: 20px 0; }
-        .nav-btns button { margin: 0 5px; padding: 10px 20px; background: var(--card); border: 1px solid var(--border); color: #fff; border-radius: 6px; cursor: pointer; }
+        .nav-btns button { margin: 5px; padding: 10px 20px; background: var(--card); border: 1px solid var(--border); color: #fff; border-radius: 6px; cursor: pointer; }
+        .nav-btns button:hover { border-color: var(--accent); }
+        .error-msg { color: #ff4757; font-size: 0.9em; margin-top: 5px; display: none; }
     </style>
 </head>
 <body>
@@ -64,24 +70,33 @@
     </div>
 
     <h2>Каталог</h2>
-    <div id="catalog" class="catalog">
-        <!-- Сюда JS отрисует карточки -->
-    </div>
+    <div id="catalog" class="catalog"></div>
 </div>
 
-<!-- Модалка Публикации -->
+<!-- Модалка Публикации (с защитой) -->
 <div id="publishModal" class="modal-overlay">
     <div class="modal">
         <button class="close-btn" onclick="closeModal('publishModal')">&times;</button>
         <h2>Опубликовать APK</h2>
-        <p style="font-size:0.9em; color:#aaa;">Каталог общий: после публикации нажмите «📤 games.json» и загрузите файл в репозиторий — тогда игру увидят все посетители.</p>
-        <form id="publishForm">
+        <p style="font-size:0.85em; color:#aaa; margin-bottom: 15px;">Доступ только для администратора.</p>
+        <form id="publishForm" onsubmit="handlePublish(event)">
+            <div class="form-group">
+                <label>Email администратора</label>
+                <input type="email" id="pub-email" required placeholder="anabogin05@gmail.com">
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="pub-password" required placeholder="Введите пароль">
+            </div>
+            <hr style="border-color: var(--border); margin: 20px 0;">
             <div class="form-group"><label>Название</label><input type="text" id="p-name" required></div>
             <div class="form-group"><label>Описание</label><textarea id="p-desc" rows="4" required></textarea></div>
             <div class="form-group"><label>Системные требования</label><input type="text" id="p-req" required></div>
             <div class="form-group"><label>Теги (через запятую)</label><input type="text" id="p-tags" required></div>
-            <div class="form-group"><label>Имя файла APK (например, game.apk)</label><input type="text" id="p-file" required></div>
-            <button type="button" class="btn" onclick="generateJson()">📤 Сформировать games.json</button>
+            <div class="form-group"><label>Имя файла APK (например, Ronote_1.apk)</label><input type="text" id="p-file" required></div>
+            
+            <div id="publish-error" class="error-msg">Ошибка: Неверный email или пароль.</div>
+            <button type="submit" class="btn">📤 Сформировать и скачать games.json</button>
         </form>
     </div>
 </div>
@@ -92,12 +107,11 @@
         <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
         <h2>Вход</h2>
         <p style="font-size:0.9em; color:#aaa;">Вход нужен только для публикации. Скачивание — свободное.</p>
-        <form>
+        <form onsubmit="event.preventDefault(); alert('Функция входа заглушена. Используйте форму публикации.');">
             <div class="form-group"><label>Email</label><input type="email" required></div>
             <div class="form-group"><label>Пароль</label><input type="password" required></div>
-            <button type="button" class="btn">Войти</button>
+            <button type="submit" class="btn">Войти</button>
         </form>
-        <p style="text-align:center; margin-top:15px;"><a href="#" onclick="closeModal('loginModal');openModal('registerModal')" style="color:var(--accent);">Нет аккаунта? Зарегистрироваться</a></p>
     </div>
 </div>
 
@@ -107,40 +121,34 @@
         <button class="close-btn" onclick="closeModal('registerModal')">&times;</button>
         <h2>Регистрация</h2>
         <p style="font-size:0.9em; color:#aaa;">Необязательна — скачивать можно и без аккаунта.</p>
-        <form>
+        <form onsubmit="event.preventDefault(); alert('Регистрация отключена. Публикация доступна только через защищенную форму.');">
             <div class="form-group"><label>Имя</label><input type="text" required></div>
             <div class="form-group"><label>Email</label><input type="email" required></div>
             <div class="form-group"><label>Пароль (мин. 4 символа)</label><input type="password" minlength="4" required></div>
-            <button type="button" class="btn">Создать аккаунт</button>
+            <button type="submit" class="btn">Создать аккаунт</button>
         </form>
-        <p style="text-align:center; margin-top:15px;"><a href="#" onclick="closeModal('registerModal');openModal('loginModal')" style="color:var(--accent);">Уже есть аккаунт? Войти</a></p>
     </div>
 </div>
 
 <script>
     let gamesData = [];
 
-    // Загрузка каталога для всех посетителей
+    // 1. Загрузка и очистка каталога для всех посетителей
     fetch('games.json')
         .then(response => {
             if (!response.ok) throw new Error('games.json не найден');
             return response.json();
         })
         .then(data => {
-            // Защита от лишних пробелов в ключах, если JSON не был исправлен
+            // Автоматическая очистка ключей и значений от лишних пробелов (как в вашем исходном файле)
             gamesData = data.map(item => {
                 const cleanItem = {};
                 for (const key in item) {
-                    cleanItem[key.trim()] = item[key];
-                }
-                // Дополнительная очистка значений-строк от пробелов по краям
-                for (const key in cleanItem) {
-                    if (typeof cleanItem[key] === 'string') {
-                        cleanItem[key] = cleanItem[key].trim();
-                    }
-                    if (Array.isArray(cleanItem[key])) {
-                        cleanItem[key] = cleanItem[key].map(v => typeof v === 'string' ? v.trim() : v);
-                    }
+                    const cleanKey = key.trim();
+                    let val = item[key];
+                    if (typeof val === 'string') val = val.trim();
+                    if (Array.isArray(val)) val = val.map(v => typeof v === 'string' ? v.trim() : v);
+                    cleanItem[cleanKey] = val;
                 }
                 return cleanItem;
             });
@@ -148,7 +156,7 @@
         })
         .catch(err => {
             console.error(err);
-            document.getElementById('catalog').innerHTML = '<p style="text-align:center; color:#ff4757;">Ошибка загрузки каталога. Убедитесь, что games.json загружен на сервер.</p>';
+            document.getElementById('catalog').innerHTML = '<p style="text-align:center; color:#ff4757;">Ошибка загрузки каталога. Убедитесь, что файл games.json находится в той же папке.</p>';
         });
 
     function renderCatalog() {
@@ -181,47 +189,63 @@
         document.getElementById('stat-downloads').innerText = totalDownloads;
     }
 
-    // Логика модалок
+    // 2. Управление модалками
     function openModal(id) { document.getElementById(id).classList.add('active'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+    function closeModal(id) { 
+        document.getElementById(id).classList.remove('active'); 
+        document.getElementById('publish-error').style.display = 'none';
+    }
 
-    // Генерация нового games.json при публикации
-    function generateJson() {
-        const name = document.getElementById('p-name').value.trim();
-        const desc = document.getElementById('p-desc').value.trim();
-        const req = document.getElementById('p-req').value.trim();
-        const tags = document.getElementById('p-tags').value.split(',').map(t => t.trim()).filter(t => t);
-        const file = document.getElementById('p-file').value.trim();
+    // 3. Строгая проверка прав для публикации
+    function handlePublish(event) {
+        event.preventDefault();
+        
+        const email = document.getElementById('pub-email').value.trim();
+        const password = document.getElementById('pub-password').value;
+        const errorMsg = document.getElementById('publish-error');
 
-        if (!name || !desc || !req || !file) {
-            alert('Заполните все обязательные поля!');
-            return;
+        // !!! ЗАМЕНИТЕ 'AdminPassword2026' НА ВАШ РЕАЛЬНЫЙ ПАРОЛЬ !!!
+        const ADMIN_EMAIL = 'anabogin05@gmail.com';
+        const ADMIN_PASSWORD = 'EternalPowerAdminBoginA'; 
+
+        if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+            errorMsg.style.display = 'none';
+            
+            const name = document.getElementById('p-name').value.trim();
+            const desc = document.getElementById('p-desc').value.trim();
+            const req = document.getElementById('p-req').value.trim();
+            const tags = document.getElementById('p-tags').value.split(',').map(t => t.trim()).filter(t => t);
+            const file = document.getElementById('p-file').value.trim();
+
+            const newGame = {
+                id: Math.random().toString(36).substr(2, 9),
+                name: name,
+                desc: desc,
+                req: req,
+                tags: tags,
+                size: 0, // Указывается вручную или дорабатывается логика
+                file: file,
+                downloads: 0
+            };
+
+            gamesData.push(newGame);
+            
+            // Генерация и скачивание обновленного JSON
+            const blob = new Blob([JSON.stringify(gamesData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'games.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            alert('Файл games.json успешно сформирован и скачан. Загрузите его на сервер, чтобы обновить каталог для всех пользователей.');
+            closeModal('publishModal');
+            document.getElementById('publishForm').reset();
+        } else {
+            errorMsg.style.display = 'block';
+            errorMsg.innerText = 'Ошибка: Неверный email или пароль. Публикация запрещена.';
         }
-
-        const newGame = {
-            id: Math.random().toString(36).substr(2, 9),
-            name: name,
-            desc: desc,
-            req: req,
-            tags: tags,
-            size: 0, // Размер нужно указать вручную или добавить расчет
-            file: file,
-            downloads: 0
-        };
-
-        gamesData.push(newGame);
-        
-        // Скачивание обновленного JSON
-        const blob = new Blob([JSON.stringify(gamesData, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'games.json';
-        a.click();
-        URL.revokeObjectURL(url);
-        
-        alert('Файл games.json скачан. Загрузите его в репозиторий, чтобы обновить каталог для всех!');
-        closeModal('publishModal');
     }
 </script>
 
