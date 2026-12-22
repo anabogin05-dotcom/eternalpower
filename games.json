@@ -4,10 +4,29 @@
     "name": "Ronote v2",
     "desc": "В новом обновлении Ronote v2 пересмотрен дизайн и функционал, теперь доступно создании своих персонажей!",
     "req": "Android 7+, 2 гб ОЗУ 10мб свободного места",
-    "tags": ["Работа", "Заметки", "Новое"],
+    "tags": [
+      "Работа",
+      "Заметки",
+      "Новое"
+    ],
     "size": 6634737,
-    "file": "Ronote_4.apk",
-    "downloads": 1,
-    "url": "https://raw.githubusercontent.com/anabogin05-dotcom/eternalpower/main/Ronote_4.apk"
+    "file": "Ronote_3.apk",
+    "downloads": 5,
+    "url": "https://raw.githubusercontent.com/anabogin05-dotcom/eternalpower/main/Ronote_3.apk"
+  },
+  {
+    "id": "159n4hcyv",
+    "name": "GrandMaster.beta",
+    "desc": "Приложение для удобного ведения игры, это приложение поможет вам не держать в голове целые миры и второстепенных песронажей. Все можно записать в пару кликов!",
+    "req": "Android 7+ 2гб ОЗУ 10 мб свободного места",
+    "tags": [
+      "Приложения",
+      "помощь",
+      "мастер",
+      "ролка"
+    ],
+    "size": 0,
+    "file": "GrandMaster_1.apk",
+    "downloads": 3
   }
 ]
